@@ -24,6 +24,9 @@
                     "newick": "1.11.0",
                     "python": "3.14.11"
                 },
+                "FILTER_TCS": {
+                    "python": "3.14.11"
+                },
                 "IQTREE": {
                     "iqtree": "3.1.4"
                 },
@@ -123,6 +126,7 @@
                 "final/TSTG1_mafft.fas",
                 "final/TSTG1_mafft_AA.fas",
                 "final/TSTG1_mafft_NT.fas",
+                "final/TSTG1_tcs_removed.tsv",
                 "final/TSTG2.alninfo",
                 "final/TSTG2.best_scheme",
                 "final/TSTG2.contree",
@@ -149,6 +153,7 @@
                 "final/TSTG2_mafft.fas",
                 "final/TSTG2_mafft_AA.fas",
                 "final/TSTG2_mafft_NT.fas",
+                "final/TSTG2_tcs_removed.tsv",
                 "initial",
                 "initial/TSTG1_clean.fasta",
                 "initial/TSTG1_fasttree.nwk",
@@ -226,7 +231,7 @@
                 "stats/TSTG2_seqkit_stats.tsv"
             ]
         ],
-        "timestamp": "2026-12-24T02:19:28.028785647",
+        "timestamp": "2026-12-24T03:54:46.148237059",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"
@@ -255,6 +260,9 @@
                 },
                 "FILTER_ORTHOGROUP": {
                     "newick": "1.11.0",
+                    "python": "3.14.11"
+                },
+                "FILTER_TCS": {
                     "python": "3.14.11"
                 },
                 "IQTREE": {
@@ -358,6 +366,7 @@
                 "final/TSTG1_mafft.fas",
                 "final/TSTG1_mafft_AA.fas",
                 "final/TSTG1_mafft_NT.fas",
+                "final/TSTG1_tcs_removed.tsv",
                 "final/TSTG2.alninfo",
                 "final/TSTG2.best_scheme",
                 "final/TSTG2.contree",
@@ -384,6 +393,7 @@
                 "final/TSTG2_mafft.fas",
                 "final/TSTG2_mafft_AA.fas",
                 "final/TSTG2_mafft_NT.fas",
+                "final/TSTG2_tcs_removed.tsv",
                 "initial",
                 "initial/TSTG1_clean.fasta",
                 "initial/TSTG1_fasttree.nwk",
@@ -461,7 +471,7 @@
                 "stats/TSTG2_seqkit_stats.tsv"
             ]
         ],
-        "timestamp": "2026-12-24T02:20:11.499388621",
+        "timestamp": "2026-12-24T03:55:28.953921075",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"
@@ -487,6 +497,9 @@
                 },
                 "FILTER_ORTHOGROUP": {
                     "newick": "1.11.0",
+                    "python": "3.14.11"
+                },
+                "FILTER_TCS": {
                     "python": "3.14.11"
                 },
                 "IQTREE": {
@@ -588,6 +601,7 @@
                 "final/TSTG1_mafft.fas",
                 "final/TSTG1_mafft_AA.fas",
                 "final/TSTG1_mafft_NT.fas",
+                "final/TSTG1_tcs_removed.tsv",
                 "final/TSTG2.alninfo",
                 "final/TSTG2.best_scheme",
                 "final/TSTG2.contree",
@@ -614,6 +628,7 @@
                 "final/TSTG2_mafft.fas",
                 "final/TSTG2_mafft_AA.fas",
                 "final/TSTG2_mafft_NT.fas",
+                "final/TSTG2_tcs_removed.tsv",
                 "initial",
                 "initial/TSTG1_clean.fasta",
                 "initial/TSTG1_fasttree.nwk",
@@ -691,7 +706,7 @@
                 "stats/TSTG2_seqkit_stats.tsv"
             ]
         ],
-        "timestamp": "2026-12-24T02:20:58.613971827",
+        "timestamp": "2026-12-24T03:56:14.455723829",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"
@@ -725,6 +740,9 @@
                     "newick": "1.11.0",
                     "python": "3.14.11"
                 },
+                "FILTER_TCS": {
+                    "python": "3.14.11"
+                },
                 "IQTREE": {
                     "iqtree": "3.1.4"
                 },
@@ -824,6 +842,7 @@
                 "final/TSTG1_mafft.fas",
                 "final/TSTG1_mafft_AA.fas",
                 "final/TSTG1_mafft_NT.fas",
+                "final/TSTG1_tcs_removed.tsv",
                 "final/TSTG2.alninfo",
                 "final/TSTG2.best_scheme",
                 "final/TSTG2.contree",
@@ -850,6 +869,7 @@
                 "final/TSTG2_mafft.fas",
                 "final/TSTG2_mafft_AA.fas",
                 "final/TSTG2_mafft_NT.fas",
+                "final/TSTG2_tcs_removed.tsv",
                 "initial",
                 "initial/TSTG1_clean.fasta",
                 "initial/TSTG1_fasttree.nwk",
@@ -927,7 +947,7 @@
                 "stats/TSTG2_seqkit_stats.tsv"
             ]
         ],
-        "timestamp": "2026-12-24T02:21:42.406590868",
+        "timestamp": "2026-12-24T03:56:58.993794177",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

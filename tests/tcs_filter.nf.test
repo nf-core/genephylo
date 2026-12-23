@@ -1,0 +1,63 @@
+nextflow_pipeline {
+
+    name "Test pipeline with a chimeric sequence removed from the final alignment by its TCS"
+    script "../main.nf"
+    tag "pipeline"
+    tag "tcs_filter"
+
+    test("-profile test with a chimeric TSTG1 gene model") {
+
+        when {
+            def db_path = "${launchDir}/mammals_db_chimera.fasta"
+            def samplesheet_path = "${launchDir}/samplesheet_tcs_filter.csv"
+            params {
+                outdir        = "$outputDir"
+                input         = samplesheet_path
+                blastdb_build = db_path
+            }
+            // the test BLAST database, with the last 40% of the pig TSTG1 coding sequence (XM_060123819.1: CDS at
+            // 145-1410, stop codon included) replaced by random codons without a stop: a chimeric gene model that goes
+            // through BLAST, ORF selection, the orthogroup and IsoSel. Written to launchDir, outside the results
+            // checked below; the files are written before the pipeline runs
+            def testdata = 'https://raw.githubusercontent.com/nf-core/test-datasets/genephylo/testdata'
+            def records = new URI("${testdata}/blastdb/mammals_db.fasta").toURL().text.split(/(?m)^>/).findAll { record -> record }
+            def random = new Random(7)
+            def codons = [ 'A', 'C', 'G', 'T' ].collectMany { a -> [ 'A', 'C', 'G', 'T' ].collectMany { b -> [ 'A', 'C', 'G', 'T' ].collect { c -> a + b + c } } } - [ 'TAA', 'TAG', 'TGA' ]
+            def db = new File(db_path)
+            db.parentFile.mkdirs()
+            db.text = records.collect { record ->
+                def lines = record.readLines()
+                def sequence = lines.drop(1).join('')
+                if (lines[0].startsWith('XM_060123819.1 ')) {
+                    sequence = sequence[0..<900] + (1..169).collect { codons[random.nextInt(codons.size())] }.join('') + sequence[1407..-1]
+                }
+                ">${lines[0]}\n${sequence}\n"
+            }.join('')
+            def samplesheet = new File(samplesheet_path)
+            samplesheet.text = "id,fastafile\nTSTG1,${testdata}/blastquery/TSTG1_nt.fasta\n"
+        }
+
+        then {
+            // stable_path: All files + folders in ${params.outdir}/ with a stable path (including file name)
+            def stable_path = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
+            // stable_content: All files in ${params.outdir}/ with stable content
+            def stable_content = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
+            def removed = new File("${params.outdir}/final/TSTG1_tcs_removed.tsv").readLines()
+            assert workflow.success
+            assertAll(
+                { assert snapshot(
+                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
+                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_genephylo_software_mqc_versions.yml"),
+                    // All stable path name, with a relative path
+                    stable_path,
+                    // All files with stable contents
+                    stable_content
+                ).match() },
+                // the chimeric pig sequence is the only one removed, and it is not in the final alignment
+                { assert removed.size() == 2 },
+                { assert removed[1].startsWith('SUSSCR|TSTG1|XM_060123819.1\t') },
+                { assert !new File("${params.outdir}/final/TSTG1_tcs_filtered_NT.fas").text.contains('SUSSCR') }
+            )
+        }
+    }
+}

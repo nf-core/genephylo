@@ -16,6 +16,7 @@ components:
   - macse/refinealignment
   - iqtree
   - tcoffee/tcs
+  - filter/tcs
 input:
   - ch_fasta:
       type: file
@@ -27,7 +28,9 @@ output:
   - alignment:
       type: file
       description: |
-        Channel containing the codon-aware alignment refined by MACSE, in nucleotides
+        Channel containing the final codon-aware alignment refined by MACSE, in
+        nucleotides: refined again once the likely chimeric sequences are removed,
+        when there are some
         Structure: [ val(meta), path(fas) ]
       pattern: "*_NT.{fa,fas,fasta,aln}"
   - tree:
@@ -46,10 +49,18 @@ output:
   - tcs:
       type: file
       description: |
-        Channel containing the Transitive Consistency Score (TCS) of the protein
+        Channel containing the Transitive Consistency Score (TCS) of the final protein
         alignment refined by MACSE: overall, for each sequence and for each residue
         Structure: [ val(meta), path(tcs) ]
       pattern: "*.tcs"
+  - removed:
+      type: file
+      description: |
+        Channel containing the sequences removed for a run of at least --tcs_low_run
+        residues of TCS 0 to 3 (likely chimeric), with their longest run; header
+        only when none is removed
+        Structure: [ val(meta), path(tsv) ]
+      pattern: "*_tcs_removed.tsv"
 authors:
   - "@leapicard"
 maintainers:

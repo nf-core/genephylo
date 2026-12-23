@@ -30,7 +30,7 @@ include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 include { softwareVersionsToYAML } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 include { methodsDescriptionText } from '../subworkflows/local/utils_nfcore_genephylo_pipeline'
-include { newickLeaves; fastaNames; cdsSkipReason; countSkipReason; geneSequencesMultiqc; geneAlignmentMultiqc; alignmentStats; tcsScores; compositionFailed } from '../subworkflows/local/utils_nfcore_genephylo_pipeline'
+include { newickLeaves; fastaNames; cdsSkipReason; countSkipReason; geneSequencesMultiqc; geneAlignmentMultiqc; alignmentStats; tcsScores; compositionFailed; tcsRemoved } from '../subworkflows/local/utils_nfcore_genephylo_pipeline'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -194,13 +194,14 @@ workflow GENEPHYLO {
     ch_multiqc_files = ch_multiqc_files.mix(ch_gene_sequences)
 
     //
-    // MultiQC General Statistics: the final alignment and phylogeny of each gene (sequences, length, gaps,
-    // Transitive Consistency Score and IQ-TREE's composition test)
+    // MultiQC General Statistics: the final alignment and phylogeny of each gene (sequences, sequences removed for a
+    // long run of low TCS, with a warning, length, gaps, Transitive Consistency Score and IQ-TREE's composition test)
     //
     ch_macse_out.map { meta, alignment -> [ meta.id, alignmentStats(alignment) ] }
         .mix(
             INFER_PHYLOGENY.out.tcs.map { meta, tcs -> [ meta.id, tcsScores(tcs) ] },
-            INFER_PHYLOGENY.out.iqtree_log.map { meta, log -> [ meta.id, compositionFailed(log) ] }
+            INFER_PHYLOGENY.out.iqtree_log.map { meta, log -> [ meta.id, compositionFailed(log) ] },
+            INFER_PHYLOGENY.out.removed.map { meta, removed -> [ meta.id, tcsRemoved(meta.id, removed) ] }
         )
         .flatMap { id, values -> values.collect { column, value -> [ id, column, value ] } }
         .toList()

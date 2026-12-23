@@ -24,6 +24,9 @@
                     "newick": "1.11.0",
                     "python": "3.14.11"
                 },
+                "FILTER_TCS": {
+                    "python": "3.14.11"
+                },
                 "IQTREE": {
                     "iqtree": "3.1.4"
                 },
@@ -113,9 +116,11 @@
                 "final/TSTG1B_mafft.fas",
                 "final/TSTG1B_mafft_AA.fas",
                 "final/TSTG1B_mafft_NT.fas",
+                "final/TSTG1B_tcs_removed.tsv",
                 "final/TSTG1_mafft.fas",
                 "final/TSTG1_mafft_AA.fas",
                 "final/TSTG1_mafft_NT.fas",
+                "final/TSTG1_tcs_removed.tsv",
                 "initial",
                 "initial/TSTG1B_clean.fasta",
                 "initial/TSTG1B_fasttree.nwk",
@@ -224,9 +229,11 @@
                 "TSTG1B_mafft.fas:md5,854ada00bc507fc456346aabf8fc3d91",
                 "TSTG1B_mafft_AA.fas:md5,c49c16fa31c2fb11c1d31f6ce09a3411",
                 "TSTG1B_mafft_NT.fas:md5,94e1f7810bd94ff650322d5cea31d2c0",
+                "TSTG1B_tcs_removed.tsv:md5,8b66702f0129ad532709f4d8845cc389",
                 "TSTG1_mafft.fas:md5,e306e7f06e06f63f1cc0c05958388eba",
                 "TSTG1_mafft_AA.fas:md5,8a33afd13bde7971749d03415d464d83",
                 "TSTG1_mafft_NT.fas:md5,f6a24eb524fe0bd140012cb7f6212ffe",
+                "TSTG1_tcs_removed.tsv:md5,8b66702f0129ad532709f4d8845cc389",
                 "TSTG1B_clean.fasta:md5,eb14ec8a4edd3ca95c3534c4bb760150",
                 "TSTG1B_fasttree.nwk:md5,c4bf0861450689055a0a7f1cd9700bae",
                 "TSTG1B_filtered.fasta:md5,0d5324e59248d51bb9d6ff9a18859565",
@@ -263,7 +270,7 @@
                 "TSTG1_orthogroup_protein.fasta:md5,48081be382c86f7f260a749c19894ef0",
                 "multiqc_citations.txt:md5,c94ed9029091505edb952645737b035b",
                 "multiqc_gene_sequences_table.txt:md5,67aded95292d5d30855dc85a64a1946b",
-                "multiqc_general_stats.txt:md5,ee899c213d6d7058445e35be8261d562",
+                "multiqc_general_stats.txt:md5,41b2c76c44f147f719223a736891c6ea",
                 "multiqc_seqkit_stats.txt:md5,89a3d5cfde9091970dfb0aafc1da5689",
                 "seqkit-stats-table.txt:md5,a6ce63a5f16683a77b1eb20f551c7ec7",
                 "TSTG1.nhx:md5,c4202542f3721f60e01860948027366a",
@@ -289,7 +296,7 @@
                 "TSTG1_seqkit_stats.tsv:md5,3c66a3e42b05fdda73c1bc5abf0a578a"
             ]
         ],
-        "timestamp": "2026-12-24T02:16:21.828265249",
+        "timestamp": "2026-12-24T03:51:32.917308335",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"
