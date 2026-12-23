@@ -24,6 +24,9 @@
                     "newick": "1.11.0",
                     "python": "3.14.11"
                 },
+                "FILTER_TCS": {
+                    "python": "3.14.11"
+                },
                 "IQTREE": {
                     "iqtree": "3.1.4"
                 },
@@ -109,6 +112,7 @@
                 "final/TSTG1_mafft.fas",
                 "final/TSTG1_mafft_AA.fas",
                 "final/TSTG1_mafft_NT.fas",
+                "final/TSTG1_tcs_removed.tsv",
                 "final/WRONG.contree",
                 "final/WRONG.iqtree",
                 "final/WRONG.log",
@@ -119,6 +123,7 @@
                 "final/WRONG_mafft.fas",
                 "final/WRONG_mafft_AA.fas",
                 "final/WRONG_mafft_NT.fas",
+                "final/WRONG_tcs_removed.tsv",
                 "initial",
                 "initial/NOHIT_clean.fasta",
                 "initial/NOHIT_filtered.fasta",
@@ -239,11 +244,13 @@
                 "TSTG1_mafft.fas:md5,e306e7f06e06f63f1cc0c05958388eba",
                 "TSTG1_mafft_AA.fas:md5,8a33afd13bde7971749d03415d464d83",
                 "TSTG1_mafft_NT.fas:md5,f6a24eb524fe0bd140012cb7f6212ffe",
+                "TSTG1_tcs_removed.tsv:md5,8b66702f0129ad532709f4d8845cc389",
                 "WRONG.mldist:md5,939230e14f50d26341d22a79b6e82ad3",
                 "WRONG.tcs:md5,e45ab2cc0c51bb0903153bc0d974dc9b",
                 "WRONG_mafft.fas:md5,e306e7f06e06f63f1cc0c05958388eba",
                 "WRONG_mafft_AA.fas:md5,8a33afd13bde7971749d03415d464d83",
                 "WRONG_mafft_NT.fas:md5,f6a24eb524fe0bd140012cb7f6212ffe",
+                "WRONG_tcs_removed.tsv:md5,8b66702f0129ad532709f4d8845cc389",
                 "NOHIT_clean.fasta:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "NOHIT_filtered.fasta:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "longest_orfs.cds:md5,d41d8cd98f00b204e9800998ecf8427e",
@@ -288,7 +295,7 @@
                 "WRONG_orthogroup_protein.fasta:md5,48081be382c86f7f260a749c19894ef0",
                 "multiqc_citations.txt:md5,c94ed9029091505edb952645737b035b",
                 "multiqc_gene_sequences_table.txt:md5,8498e7fdc70046bcc860fd90df096d09",
-                "multiqc_general_stats.txt:md5,c51df087e6c3f5715ec4a937c1ae4062",
+                "multiqc_general_stats.txt:md5,9a4a9c5299c82ae8eb7cb32e5a265b36",
                 "multiqc_seqkit_stats.txt:md5,f2f2134a11311731ac3ea4388bfd2098",
                 "seqkit-stats-table.txt:md5,f921b2b5ee6f9c0c0338fab26c9a4245",
                 "TSTG1.nhx:md5,c4202542f3721f60e01860948027366a",
@@ -315,7 +322,7 @@
                 "WRONG_seqkit_stats.tsv:md5,485e5b4d2c4a89f5b3d6e9bb25752122"
             ]
         ],
-        "timestamp": "2026-12-24T02:18:39.442804742",
+        "timestamp": "2026-12-24T03:53:51.386394969",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

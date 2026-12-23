@@ -293,6 +293,7 @@ def geneSequencesMultiqc(counts) {
 def geneAlignmentMultiqc(values) {
     def columns = [
         final_seqs:         [ 'Sequences', 'Sequences in the final alignment', '{:,.0f}' ],
+        tcs_removed:        [ 'TCS removed', 'Sequences removed from the alignment for a long run of residues with a low Transitive Consistency Score (--tcs_low_run), likely chimeric', '{:,.0f}' ],
         sites:              [ 'Sites', 'Length of the final codon alignment, in nucleotides', '{:,.0f}' ],
         max_gaps:           [ 'Max gaps', 'Gaps in the most gapped sequence of the final alignment, in % of the alignment length', '{:,.1f}', "        suffix: '%'\n        max: 100" ],
         tcs:                [ 'TCS', 'Transitive Consistency Score of the protein alignment (T-Coffee), from 0 (unreliable) to 100', '{:,.1f}', "        max: 100" ],
@@ -344,6 +345,15 @@ def tcsScores(tcs) {
     def score = lines.findResult { line -> (line =~ /^SCORE=(\d+)/).with { m -> m.find() ? (m.group(1) as Integer) / 10 : null } }
     def sequence_scores = lines.findResults { line -> (line =~ /^(\S+)\s+:\s+(\d+)\s*$/).with { m -> m.find() && m.group(1) != 'cons' ? m.group(2) as Integer : null } }
     return [ tcs: score, tcs_min: sequence_scores ? sequence_scores.min() : null ]
+}
+
+// number of sequences removed for a long run of low TCS, with a warning listing them
+def tcsRemoved(gene, removed) {
+    def sequences = removed.readLines().drop(1).findAll { line -> line }.collect { line -> line.split('\t')[0] }
+    if (sequences) {
+        log.warn("Gene ${gene}: ${sequences.size()} sequence(s) removed from the final alignment for a long run of low TCS (likely chimeric): ${sequences.join(', ')}")
+    }
+    return [ tcs_removed: sequences.size() ]
 }
 
 // number of sequences failing IQ-TREE's composition chi2 test, from its log; empty (stub) gives none

@@ -227,6 +227,14 @@
                     "type": "boolean",
                     "description": "Add the approximate Bayes test to the branch supports of the final IQ-TREE phylogeny (`--abayes`).",
                     "fa_icon": "fas fa-check-square"
+                },
+                "tcs_low_run": {
+                    "type": "integer",
+                    "default": 30,
+                    "minimum": 0,
+                    "description": "Remove from the final alignment a sequence with at least this many consecutive residues of low Transitive Consistency Score (0 to 3 out of 9). 0 removes none.",
+                    "help_text": "A long run of unreliable residues marks a chimeric sequence, such as a misassembled gene model or an ORF read through into an intron. The removed sequences of each gene are listed in `final/<gene>_tcs_removed.tsv`, and MACSE refines the alignment of the remaining ones again before IQ-TREE. A sequence is never removed if fewer than 3 would remain.",
+                    "fa_icon": "fas fa-cut"
                 }
             },
             "fa_icon": "fas fa-tree"
