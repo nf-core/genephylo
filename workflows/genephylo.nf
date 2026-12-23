@@ -30,7 +30,7 @@ include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 include { softwareVersionsToYAML } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 include { methodsDescriptionText } from '../subworkflows/local/utils_nfcore_genephylo_pipeline'
-include { newickLeaves; cdsSkipReason; countSkipReason } from '../subworkflows/local/utils_nfcore_genephylo_pipeline'
+include { newickLeaves; fastaNames; cdsSkipReason; countSkipReason; geneSequencesMultiqc; geneAlignmentMultiqc; alignmentStats; tcsScores; compositionFailed } from '../subworkflows/local/utils_nfcore_genephylo_pipeline'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -178,20 +178,48 @@ workflow GENEPHYLO {
         .collectFile(name: 'skipped_genes.tsv', storeDir: "${params.outdir}/pipeline_info")
 
     //
-    // MODULE: number and length of the sequences kept at each step, one table per gene
-    // (without isoform selection, its output is the orthogroup itself: count it once)
-    //
+    // MultiQC table of the number of sequences of each gene at the steps that can change it, in pipeline order:
+    // the initial gene tree, the orthogroup and the final alignment and phylogeny
     // (skipped genes included, up to the step they reached)
-    ch_seqkit_stats_in = ch_rmdup
+    //
+    PREPARE_CDS.out.fasta.map { meta, fasta -> [ meta.id, 'initial', fastaNames(fasta).size() ] }
         .mix(
-            PREPARE_CDS.out.renamed,
-            PREPARE_CDS.out.fasta,
-            EXTRACT_ORTHOGROUP.out.fasta,
-            params.skip_isoform_selection ? channel.empty() : SELECT_ISOFORMS.out.fasta,
-            ch_macse_out
+            EXTRACT_ORTHOGROUP.out.fasta.map { meta, fasta -> [ meta.id, 'orthogroup', fastaNames(fasta).size() ] },
+            ch_macse_out.map { meta, alignment -> [ meta.id, 'final_seqs', fastaNames(alignment).size() ] }
+        )
+        .toList()
+        .map { counts -> geneSequencesMultiqc(counts) }
+        .collectFile(name: 'gene_sequences_mqc.yaml')
+        .set { ch_gene_sequences }
+    ch_multiqc_files = ch_multiqc_files.mix(ch_gene_sequences)
+
+    //
+    // MultiQC General Statistics: the final alignment and phylogeny of each gene (sequences, length, gaps,
+    // Transitive Consistency Score and IQ-TREE's composition test)
+    //
+    ch_macse_out.map { meta, alignment -> [ meta.id, alignmentStats(alignment) ] }
+        .mix(
+            INFER_PHYLOGENY.out.tcs.map { meta, tcs -> [ meta.id, tcsScores(tcs) ] },
+            INFER_PHYLOGENY.out.iqtree_log.map { meta, log -> [ meta.id, compositionFailed(log) ] }
+        )
+        .flatMap { id, values -> values.collect { column, value -> [ id, column, value ] } }
+        .toList()
+        .map { values -> geneAlignmentMultiqc(values) }
+        .collectFile(name: 'gene_alignment_mqc.yaml')
+        .set { ch_gene_alignment }
+    ch_multiqc_files = ch_multiqc_files.mix(ch_gene_alignment)
+
+    //
+    // MODULE: number and length of the sequences of each gene at the same steps as the table above, one table per gene,
+    // in pipeline order (skipped genes included, up to the step they reached)
+    //
+    ch_seqkit_stats_in = PREPARE_CDS.out.fasta.map { meta, fasta -> [ meta, [ 1, fasta ] ] }
+        .mix(
+            EXTRACT_ORTHOGROUP.out.fasta.map { meta, fasta -> [ meta, [ 2, fasta ] ] },
+            ch_macse_out.map { meta, alignment -> [ meta, [ 3, alignment ] ] }
         )
         .groupTuple()
-        .map { meta, fastas -> tuple(meta, fastas.sort { fasta -> fasta.name }) }
+        .map { meta, steps -> tuple(meta, steps.sort { step -> step[0] }.collect { step -> step[1] }) }
 
     SEQKIT_STATS ( ch_seqkit_stats_in )
 

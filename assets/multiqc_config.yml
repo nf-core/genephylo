@@ -3,6 +3,9 @@ report_comment: >
   analysis pipeline. For information about how to interpret these results, please see the
   <a href="https://nf-co.re/genephylo/dev/docs/output" target="_blank">documentation</a>.
 report_section_order:
+  # number of sequences of each gene at each step (custom content written by the pipeline), before the SeqKit tables
+  gene_sequences:
+    order: 1000
   "nf-core-genephylo-methods-description":
     order: -1000
   software_versions:
@@ -23,10 +26,17 @@ base_count_multiplier: 1
 base_count_prefix: ""
 base_count_desc: "exact count"
 
-# seqkit stats: quality columns are always 0 for FASTA files, and N50 is an assembly
-# metric. Hidden in the SeqKit and General Statistics tables (keyed by table ID; only
-# SeqKit adds columns to General Statistics), and can be shown again from the table's
-# column settings.
+# seqkit stats: MultiQC sorts the rows by name; number the steps so that each gene's rows come in pipeline order
+# (the file column keeps the name of the file)
+sample_names_replace_regex: true
+sample_names_replace:
+  "_clean$": "_1_initial"
+  "_orthogroup$": "_2_orthogroup"
+  "_mafft_NT$": "_3_final"
+
+# seqkit stats: quality columns are always 0 for FASTA files, N50 is an assembly metric, and sum_gap adds up the gaps of
+# all the sequences (the highest gap percentage of a sequence is in General Statistics). Hidden in the SeqKit table
+# (keyed by table ID), and can be shown again from the table's column settings.
 table_columns_visible:
   seqkit-stats-table:
     # hidden by default in MultiQC, but useful to spot truncated or very long sequences
@@ -37,7 +47,16 @@ table_columns_visible:
     AvgQual: false
     N50: false
     N50_num: false
-  general_stats_table:
-    Q30_pct: false
-    AvgQual: false
-    N50: false
+    sum_gap: false
+
+# the bar plot of the SeqKit sequence counts repeats the "Sequences per gene" table: removed
+remove_sections:
+  - seqkit-stats-seqcounts
+
+# General Statistics: only the final alignment and phylogeny of each gene, written by the pipeline (gene_alignment);
+# SeqKit, one row for each step, adds no columns (only a column it does not have, so none is shown)
+general_stats_columns:
+  seqkit:
+    columns:
+      none:
+        hidden: true

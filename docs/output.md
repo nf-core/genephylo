@@ -17,7 +17,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [Orthogroups](#orthogroups) - Reconciled gene tree and the seed gene's orthogroup
 - [Isoform selection](#isoform-selection) - One isoform per species in the orthogroup (skipped with `--skip_isoform_selection`)
 - [Final alignment and tree](#final-alignment-and-tree) - Codon-aware alignment and maximum-likelihood tree
-- [SeqKit stats](#seqkit-stats) - Number and length of the sequences kept at each step
+- [SeqKit stats](#seqkit-stats) - Number and length of the sequences kept at the main steps
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -97,8 +97,9 @@ With `--skip_isoform_selection`, this step does not run and `isoforms/` is not c
   - `<gene>_mafft.fas`: alignment of the selected coding sequences ([MAFFT](https://mafft.cbrc.jp/alignment/software/)).
   - `<gene>_mafft_NT.fas`, `<gene>_mafft_AA.fas`: codon-aware alignment refined by [MACSE](https://www.agap-ge2pop.org/macse/), in nucleotides and its translation.
   - `<gene>.treefile`: final maximum-likelihood gene tree, in Newick format ([IQ-TREE](http://www.iqtree.org/)), with the branch supports as node labels (`SH-aLRT/UFBoot` by default; see `--iqtree_alrt`, `--iqtree_ufboot` and `--iqtree_abayes`).
+  - `<gene>.tcs`: Transitive Consistency Score of the protein alignment ([T-Coffee](https://tcoffee.org/) TCS), from 0 (unreliable) to 100: overall, for each sequence and for each residue.
   - `<gene>.iqtree`: IQ-TREE report, with the substitution model and the tree's log-likelihood.
-  - `<gene>.log`: IQ-TREE log.
+  - `<gene>.log`: IQ-TREE log, with the percentage of gaps and the composition chi2 test of each sequence.
   - `<gene>.contree`, `<gene>.splits.nex`: consensus tree and support of each split from the ultrafast bootstrap (unless `--iqtree_ufboot 0`).
   - other IQ-TREE files (e.g. `<gene>.mldist`), depending on the options given to IQ-TREE.
 
@@ -110,11 +111,11 @@ With `--skip_isoform_selection`, this step does not run and `isoforms/` is not c
 <summary>Output files</summary>
 
 - `stats/`
-  - `<gene>_seqkit_stats.tsv`: one row for each step's FASTA file: BLAST hits without duplicates (`*_uniq`), sequences renamed with species codes (`*_filtered`), longest ORFs (`*_clean`), orthogroup (`*_orthogroup`), selected isoforms (`*_isosel_cds`, unless `--skip_isoform_selection`) and final codon alignment (`*_mafft_NT`).
+  - `<gene>_seqkit_stats.tsv`: one row for each step that can change the number of sequences, in pipeline order: longest ORFs, in the initial gene tree (`*_clean`), orthogroup (`*_orthogroup`) and final codon alignment, after isoform selection (`*_mafft_NT`).
 
 </details>
 
-[SeqKit](https://bioinf.shenwei.me/seqkit/) `stats` reports the number of sequences and their lengths in each file. Following one gene across the steps shows where sequences were lost. The tables are also plotted in the MultiQC report.
+[SeqKit](https://bioinf.shenwei.me/seqkit/) `stats` reports the number of sequences and their lengths in each file. Following one gene across the steps shows where sequences were lost. The tables are also plotted in the MultiQC report, where the rows of each gene are named after the step, in pipeline order: `<gene>_1_initial`, `<gene>_2_orthogroup` and `<gene>_3_final`.
 
 ### MultiQC
 
@@ -130,7 +131,7 @@ With `--skip_isoform_selection`, this step does not run and `isoforms/` is not c
 
 [MultiQC](http://multiqc.info) is a visualization tool that generates a single HTML report summarising all samples in your project. Most of the pipeline QC results are visualised in the report and further statistics are available in the report data directory.
 
-For this pipeline, the report contains the `seqkit stats` tables, the run parameters, a methods description and the software versions. The pipeline has special steps which also allow the software versions to be reported in the MultiQC output for future traceability. For more information about how to use MultiQC reports, see <http://multiqc.info>.
+For this pipeline, the report starts with a "Sequences per gene" table: the number of sequences of each gene in the initial gene tree, in the orthogroup and in the final alignment and phylogeny. A gene skipped by the pipeline (see `pipeline_info/skipped_genes.tsv`) has no value after the step where it stopped. The table is also saved as `multiqc_data/multiqc_gene_sequences_table.txt`. The General Statistics table describes the final alignment and phylogeny of each gene: number of sequences, alignment length, highest percentage of gaps in a sequence (a partial or misaligned sequence stands out), Transitive Consistency Score of the alignment and of its least reliable sequence, and number of sequences failing IQ-TREE's composition chi2 test. The report then contains the `seqkit stats` tables, the run parameters, a methods description and the software versions. The pipeline has special steps which also allow the software versions to be reported in the MultiQC output for future traceability. For more information about how to use MultiQC reports, see <http://multiqc.info>.
 
 ### Pipeline information
 

@@ -73,6 +73,10 @@
                 "SEQKIT_TRANSLATE": {
                     "seqkit": "2.13.0"
                 },
+                "TCOFFEE_TCS": {
+                    "pigz": 2.8,
+                    "tcoffee": "13.46.0.919e8c6b"
+                },
                 "TD2_LONGORFS": {
                     "TD2.LongOrfs": "1.1.0"
                 },
@@ -112,6 +116,7 @@
                 "final/TSTG1.splits",
                 "final/TSTG1.state",
                 "final/TSTG1.suptree",
+                "final/TSTG1.tcs",
                 "final/TSTG1.treefile",
                 "final/TSTG1.treels",
                 "final/TSTG1.ufboot",
@@ -137,6 +142,7 @@
                 "final/TSTG2.splits",
                 "final/TSTG2.state",
                 "final/TSTG2.suptree",
+                "final/TSTG2.tcs",
                 "final/TSTG2.treefile",
                 "final/TSTG2.treels",
                 "final/TSTG2.ufboot",
@@ -220,7 +226,7 @@
                 "stats/TSTG2_seqkit_stats.tsv"
             ]
         ],
-        "timestamp": "2026-12-23T04:17:29.189700092",
+        "timestamp": "2026-12-24T02:19:28.028785647",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"
@@ -300,6 +306,10 @@
                 "SEQKIT_TRANSLATE": {
                     "seqkit": "2.13.0"
                 },
+                "TCOFFEE_TCS": {
+                    "pigz": 2.8,
+                    "tcoffee": "13.46.0.919e8c6b"
+                },
                 "TD2_LONGORFS": {
                     "TD2.LongOrfs": "1.1.0"
                 },
@@ -341,6 +351,7 @@
                 "final/TSTG1.splits",
                 "final/TSTG1.state",
                 "final/TSTG1.suptree",
+                "final/TSTG1.tcs",
                 "final/TSTG1.treefile",
                 "final/TSTG1.treels",
                 "final/TSTG1.ufboot",
@@ -366,6 +377,7 @@
                 "final/TSTG2.splits",
                 "final/TSTG2.state",
                 "final/TSTG2.suptree",
+                "final/TSTG2.tcs",
                 "final/TSTG2.treefile",
                 "final/TSTG2.treels",
                 "final/TSTG2.ufboot",
@@ -449,7 +461,7 @@
                 "stats/TSTG2_seqkit_stats.tsv"
             ]
         ],
-        "timestamp": "2026-12-23T04:18:10.453166567",
+        "timestamp": "2026-12-24T02:20:11.499388621",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"
@@ -526,6 +538,10 @@
                 "SEQKIT_TRANSLATE": {
                     "seqkit": "2.13.0"
                 },
+                "TCOFFEE_TCS": {
+                    "pigz": 2.8,
+                    "tcoffee": "13.46.0.919e8c6b"
+                },
                 "TD2_LONGORFS": {
                     "TD2.LongOrfs": "1.1.0"
                 },
@@ -565,6 +581,7 @@
                 "final/TSTG1.splits",
                 "final/TSTG1.state",
                 "final/TSTG1.suptree",
+                "final/TSTG1.tcs",
                 "final/TSTG1.treefile",
                 "final/TSTG1.treels",
                 "final/TSTG1.ufboot",
@@ -590,6 +607,7 @@
                 "final/TSTG2.splits",
                 "final/TSTG2.state",
                 "final/TSTG2.suptree",
+                "final/TSTG2.tcs",
                 "final/TSTG2.treefile",
                 "final/TSTG2.treels",
                 "final/TSTG2.ufboot",
@@ -673,7 +691,7 @@
                 "stats/TSTG2_seqkit_stats.tsv"
             ]
         ],
-        "timestamp": "2026-12-23T04:18:48.150384681",
+        "timestamp": "2026-12-24T02:20:58.613971827",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"
@@ -756,6 +774,10 @@
                 "SEQKIT_TRANSLATE": {
                     "seqkit": "2.13.0"
                 },
+                "TCOFFEE_TCS": {
+                    "pigz": 2.8,
+                    "tcoffee": "13.46.0.919e8c6b"
+                },
                 "TD2_LONGORFS": {
                     "TD2.LongOrfs": "1.1.0"
                 },
@@ -795,6 +817,7 @@
                 "final/TSTG1.splits",
                 "final/TSTG1.state",
                 "final/TSTG1.suptree",
+                "final/TSTG1.tcs",
                 "final/TSTG1.treefile",
                 "final/TSTG1.treels",
                 "final/TSTG1.ufboot",
@@ -820,6 +843,7 @@
                 "final/TSTG2.splits",
                 "final/TSTG2.state",
                 "final/TSTG2.suptree",
+                "final/TSTG2.tcs",
                 "final/TSTG2.treefile",
                 "final/TSTG2.treels",
                 "final/TSTG2.ufboot",
@@ -903,7 +927,7 @@
                 "stats/TSTG2_seqkit_stats.tsv"
             ]
         ],
-        "timestamp": "2026-12-23T04:19:28.005984125",
+        "timestamp": "2026-12-24T02:21:42.406590868",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

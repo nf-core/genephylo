@@ -26,6 +26,7 @@
 %%metro process: isosel | :(SEQKIT_TRANSLATE|ISOSEL_BUILDMAP|ISOSEL|ISOSEL_IDS|SEQKIT_GREP_ISOSEL)$
 %%metro process: mafft_final | :MAFFT_FINAL$
 %%metro process: macse | :MACSE_REFINEALIGNMENT$
+%%metro process: tcs | :TCOFFEE_TCS$
 %%metro process: iqtree | :IQTREE$
 %%metro process: seqkit_stats | :SEQKIT_STATS$
 %%metro process: multiqc | :MULTIQC$
@@ -73,10 +74,12 @@ graph LR
         %%metro direction: RL
         mafft_final[MAFFT]
         macse[MACSE\ncodon alignment]
+        tcs[T-Coffee\nTCS reliability]
         iqtree[IQ-TREE\nmaximum likelihood]
 
         mafft_final -->|main| macse
-        macse -->|main| iqtree
+        macse -->|main| tcs
+        tcs -->|main| iqtree
     end
 
     subgraph report [Reporting and final results]

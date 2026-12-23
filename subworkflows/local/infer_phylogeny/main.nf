@@ -3,6 +3,7 @@ nextflow.enable.types = true
 include { MAFFT_ALIGN as MAFFT_FINAL } from '../../../modules/nf-core/mafft/align/main'
 include { MACSE_REFINEALIGNMENT      } from '../../../modules/nf-core/macse/refinealignment/main'
 include { IQTREE                     } from '../../../modules/nf-core/iqtree/main'
+include { TCOFFEE_TCS                } from '../../../modules/nf-core/tcoffee/tcs/main'
 
 workflow INFER_PHYLOGENY {
 
@@ -22,15 +23,21 @@ workflow INFER_PHYLOGENY {
     ).fas
 
     // codon-aware refinement of the alignment
-    def ch_alignment = MACSE_REFINEALIGNMENT ( ch_mafft ).nt
+    def macse = MACSE_REFINEALIGNMENT ( ch_mafft )
+    def ch_alignment = macse.nt
+
+    // reliability of the alignment (Transitive Consistency Score), computed on the protein alignment, with no library
+    def ch_tcs = TCOFFEE_TCS ( macse.aa, tuple([:], []) ).tcs
 
     // final phylogeny, with no starting tree or other optional inputs
-    def ch_tree = IQTREE (
+    def iqtree = IQTREE (
         ch_alignment.map { meta, alignment -> tuple(meta, alignment, []) },
         [], [], [], [], [], [], [], [], [], [], [], []
-    ).phylogeny
+    )
 
     emit:
-    alignment: Channel<Tuple> = ch_alignment  // codon-aware alignment, in nucleotides: [ meta, fas ]
-    tree: Channel<Tuple>      = ch_tree       // final phylogeny: [ meta, treefile ]
+    alignment: Channel<Tuple>  = ch_alignment      // codon-aware alignment, in nucleotides: [ meta, fas ]
+    tree: Channel<Tuple>       = iqtree.phylogeny  // final phylogeny: [ meta, treefile ]
+    iqtree_log: Channel<Tuple> = iqtree.log        // IQ-TREE log, with the composition test of each sequence: [ meta, log ]
+    tcs: Channel<Tuple>        = ch_tcs            // TCS of the protein alignment, overall and for each sequence: [ meta, tcs ]
 }

@@ -58,6 +58,10 @@
                 "SEQKIT_STATS": {
                     "seqkit": "2.13.0"
                 },
+                "TCOFFEE_TCS": {
+                    "pigz": 2.8,
+                    "tcoffee": "13.46.0.919e8c6b"
+                },
                 "TD2_LONGORFS": {
                     "TD2.LongOrfs": "1.1.0"
                 },
@@ -80,6 +84,7 @@
                 "final/TSTG1.iqtree",
                 "final/TSTG1.log",
                 "final/TSTG1.mldist",
+                "final/TSTG1.tcs",
                 "final/TSTG1.treefile",
                 "final/TSTG1_mafft.fas",
                 "final/TSTG1_mafft_AA.fas",
@@ -87,6 +92,7 @@
                 "final/TSTG2.iqtree",
                 "final/TSTG2.log",
                 "final/TSTG2.mldist",
+                "final/TSTG2.tcs",
                 "final/TSTG2.treefile",
                 "final/TSTG2_mafft.fas",
                 "final/TSTG2_mafft_AA.fas",
@@ -125,21 +131,21 @@
                 "multiqc/multiqc_data/multiqc.parquet",
                 "multiqc/multiqc_data/multiqc_citations.txt",
                 "multiqc/multiqc_data/multiqc_data.json",
+                "multiqc/multiqc_data/multiqc_gene_sequences_table.txt",
                 "multiqc/multiqc_data/multiqc_general_stats.txt",
                 "multiqc/multiqc_data/multiqc_seqkit_stats.txt",
                 "multiqc/multiqc_data/multiqc_software_versions.txt",
                 "multiqc/multiqc_data/multiqc_sources.txt",
-                "multiqc/multiqc_data/seqkit-stats-seqcounts-plot.txt",
                 "multiqc/multiqc_data/seqkit-stats-table.txt",
                 "multiqc/multiqc_plots",
                 "multiqc/multiqc_plots/pdf",
-                "multiqc/multiqc_plots/pdf/seqkit-stats-seqcounts-plot.pdf",
+                "multiqc/multiqc_plots/pdf/gene_sequences_table.pdf",
                 "multiqc/multiqc_plots/pdf/seqkit-stats-table.pdf",
                 "multiqc/multiqc_plots/png",
-                "multiqc/multiqc_plots/png/seqkit-stats-seqcounts-plot.png",
+                "multiqc/multiqc_plots/png/gene_sequences_table.png",
                 "multiqc/multiqc_plots/png/seqkit-stats-table.png",
                 "multiqc/multiqc_plots/svg",
-                "multiqc/multiqc_plots/svg/seqkit-stats-seqcounts-plot.svg",
+                "multiqc/multiqc_plots/svg/gene_sequences_table.svg",
                 "multiqc/multiqc_plots/svg/seqkit-stats-table.svg",
                 "multiqc/multiqc_report.html",
                 "orthogroups",
@@ -176,10 +182,12 @@
                 "TSTG2.txt:md5,b32612b8ec95872e2615d02f4aae54a3",
                 "TSTG2_accessions.txt:md5,8e865f8ec8778707347e6cec42759ae3",
                 "TSTG1.mldist:md5,8868a5b79691b2c676a45e9dc63cf015",
+                "TSTG1.tcs:md5,e92a8776080cc5dc011126facc6ae7c0",
                 "TSTG1_mafft.fas:md5,047c534c9635f01b6476a3f25d64ffdf",
                 "TSTG1_mafft_AA.fas:md5,64517b5bc17224a0d48a3a5dced1bc5c",
                 "TSTG1_mafft_NT.fas:md5,f3c1a89e50a8d53037d9fb378b18166d",
                 "TSTG2.mldist:md5,b699edd71b00d8b6034623ed9d8ae6c6",
+                "TSTG2.tcs:md5,1c37d33eece1e8faa13a7471d9579adf",
                 "TSTG2_mafft.fas:md5,a74638f24492ef7dade2551a962fd275",
                 "TSTG2_mafft_AA.fas:md5,cc411230446cf21f7ed559fc753fa235",
                 "TSTG2_mafft_NT.fas:md5,b5b93b7d6e976e508f13bf1f430f7e0e",
@@ -204,10 +212,10 @@
                 "TSTG2_uniq.fasta:md5,41368dd68b8f116804bc2f1408bc92ec",
                 "TSTG2_uniq.log:md5,a41135cfe024baaf42f135583fe73f0d",
                 "multiqc_citations.txt:md5,c94ed9029091505edb952645737b035b",
-                "multiqc_general_stats.txt:md5,0996f6c3f9aa9e1df98bbd461f6e797e",
-                "multiqc_seqkit_stats.txt:md5,ee4f4893f840f6b593c8d60398a924b4",
-                "seqkit-stats-seqcounts-plot.txt:md5,dc4842d14619978ad45fbe7db4535a1c",
-                "seqkit-stats-table.txt:md5,89118025ee07fc5dcb5e07a8b98f4afd",
+                "multiqc_gene_sequences_table.txt:md5,6d23cffe1e82a6d8f374675fc04043c4",
+                "multiqc_general_stats.txt:md5,05e13bea63e10a1aeb274ae2e798a554",
+                "multiqc_seqkit_stats.txt:md5,6abb00a4b66e73550c3a906e547cf434",
+                "seqkit-stats-table.txt:md5,1c036513ed439b5ccae9740503e7b420",
                 "TSTG1_orthogroup.fa:md5,b31e0c70908174b0e6bce1e8c03cc21a",
                 "TSTG1_orthogroup.log:md5,4c0552a43a3295ebf5cfb052f4c1b188",
                 "TSTG1_pruned.log:md5,fe2614b749f2e2f82aee17c925a8370f",
@@ -219,8 +227,8 @@
                 "TSTG2_pruned.nwk:md5,a211eac9cc5bdb9b69d322a30ca70f1a",
                 "TSTG2_reintegrated.log:md5,8f05bb59fbabe0b0f4288734dfc09a61",
                 "skipped_genes.tsv:md5,ca9eaabbcc4f82d032477f5b9f7c5dbb",
-                "TSTG1_seqkit_stats.tsv:md5,20786965d1ed59fe8dd147cb3ce69f54",
-                "TSTG2_seqkit_stats.tsv:md5,b97ae995d28255463cd7ce0c9e09c65a"
+                "TSTG1_seqkit_stats.tsv:md5,ceb4464d2b248a8c6dc8e818038ea643",
+                "TSTG2_seqkit_stats.tsv:md5,04a5a712b05807a132cb4305360b571e"
             ],
             {
                 "orthogroups": {
@@ -313,7 +321,7 @@
                 }
             }
         ],
-        "timestamp": "2026-12-23T04:48:16.453878268",
+        "timestamp": "2026-12-24T02:14:10.829845608",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

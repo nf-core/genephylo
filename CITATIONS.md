@@ -60,6 +60,12 @@
 
   > Shen W, Le S, Li Y, Hu F. SeqKit: A Cross-Platform and Ultrafast Toolkit for FASTA/Q File Manipulation. PLoS One. 2016 Oct 5;11(10):e0163962. doi: 10.1371/journal.pone.0163962. PubMed PMID: 27706213; PubMed Central PMCID: PMC5051824.
 
+- [T-Coffee](https://doi.org/10.1006/jmbi.2000.4042)
+
+  > Notredame C, Higgins DG, Heringa J. T-Coffee: A novel method for fast and accurate multiple sequence alignment. J Mol Biol. 2000;302(1):205-217. doi: 10.1006/jmbi.2000.4042.
+
+  > Chang JM, Di Tommaso P, Notredame C. TCS: a new multiple sequence alignment reliability measure to estimate alignment accuracy and improve phylogenetic tree reconstruction. Mol Biol Evol. 2014;31(6):1625-1637. doi: 10.1093/molbev/msu117.
+
 - [TD2](https://doi.org/10.1101/2025.04.13.648579)
 
   > Mao A, Ji HJ, Haas B, Salzberg S, Sommer MJ. TD2: finding protein coding regions in transcripts. bioRxiv. 2025. doi: 10.1101/2025.04.13.648579.

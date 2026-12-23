@@ -10,10 +10,12 @@ keywords:
   - codon
   - phylogeny
   - iqtree
+  - tcs
 components:
   - mafft/align
   - macse/refinealignment
   - iqtree
+  - tcoffee/tcs
 input:
   - ch_fasta:
       type: file
@@ -34,6 +36,20 @@ output:
         Channel containing the final phylogeny inferred by IQ-TREE
         Structure: [ val(meta), path(treefile) ]
       pattern: "*.treefile"
+  - iqtree_log:
+      type: file
+      description: |
+        Channel containing the IQ-TREE log, with the gap percentage and the
+        composition chi2 test of each sequence
+        Structure: [ val(meta), path(log) ]
+      pattern: "*.log"
+  - tcs:
+      type: file
+      description: |
+        Channel containing the Transitive Consistency Score (TCS) of the protein
+        alignment refined by MACSE: overall, for each sequence and for each residue
+        Structure: [ val(meta), path(tcs) ]
+      pattern: "*.tcs"
 authors:
   - "@leapicard"
 maintainers:

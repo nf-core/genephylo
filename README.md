@@ -34,9 +34,9 @@
 5. Initial alignment ([`MAFFT`](https://mafft.cbrc.jp/alignment/software/)) and fast gene tree ([`FastTree`](http://www.microbesonline.org/fasttree/))
 6. Reconcile the gene tree with the species tree ([`Treerecs`](https://project.inria.fr/treerecs/)) and select the orthogroup of each seed gene; sequences of species missing from the species tree are left out of the reconciliation and added back if the gene tree places them within the orthogroup (optional)
 7. Keep one isoform per species in the orthogroup, the best-aligned one ([`IsoSel`](https://gitlab.in2p3.fr/guy.perriere/isosel)); optional
-8. Final alignment of the orthogroup ([`MAFFT`](https://mafft.cbrc.jp/alignment/software/)), refined codon by codon ([`MACSE`](https://www.agap-ge2pop.org/macse/))
+8. Final alignment of the orthogroup ([`MAFFT`](https://mafft.cbrc.jp/alignment/software/)), refined codon by codon ([`MACSE`](https://www.agap-ge2pop.org/macse/)), and its reliability score ([`T-Coffee`](https://tcoffee.org/) TCS)
 9. Final maximum-likelihood tree, with branch supports ([`IQ-TREE`](http://www.iqtree.org/))
-10. Count the sequences kept at each step ([`SeqKit`](https://bioinf.shenwei.me/seqkit/)) and gather them, with the software versions, in one report ([`MultiQC`](http://multiqc.info/))
+10. Count the sequences kept at the main steps ([`SeqKit`](https://bioinf.shenwei.me/seqkit/)) and gather them, with the quality of each final alignment and tree and the software versions, in one report ([`MultiQC`](http://multiqc.info/))
 
 ## Usage
 
