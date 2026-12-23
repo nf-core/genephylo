@@ -266,6 +266,93 @@ def skippedGenesSummary(outdir) {
 }
 
 //
+// MultiQC custom content: the number of sequences of each gene (rows, by name) at each step (columns, in pipeline
+// order), from [ gene, step, count ] items. A gene skipped before a step has no value for it
+//
+def geneSequencesMultiqc(counts) {
+    def columns = [
+        initial:    [ 'Initial', 'Sequences retrieved by BLAST with an ORF, in the initial gene tree', '{:,.0f}' ],
+        orthogroup: [ 'Orthogroup', "Sequences in the seed gene's orthogroup, with those of species missing from the species tree added back", '{:,.0f}' ],
+        final_seqs: [ 'Final', 'Sequences in the final alignment and phylogeny, after isoform selection', '{:,.0f}' ]
+    ]
+    return ([
+        "id: 'gene_sequences'",
+        "section_name: 'Sequences per gene'",
+        "description: 'Number of sequences of each gene at the steps that can change it. A gene skipped by the pipeline (see <code>pipeline_info/skipped_genes.tsv</code>) has no value after the step where it stopped.'",
+        "plot_type: 'table'",
+        "pconfig:",
+        "    id: 'gene_sequences_table'",
+        "    title: 'Sequences per gene'",
+        "    col1_header: 'Gene'"
+    ] + geneMultiqcData(columns, counts)).join('\n') + '\n'
+}
+
+//
+// MultiQC General Statistics: the final alignment and phylogeny of each gene, from [ gene, column, value ] items
+//
+def geneAlignmentMultiqc(values) {
+    def columns = [
+        final_seqs:         [ 'Sequences', 'Sequences in the final alignment', '{:,.0f}' ],
+        sites:              [ 'Sites', 'Length of the final codon alignment, in nucleotides', '{:,.0f}' ],
+        max_gaps:           [ 'Max gaps', 'Gaps in the most gapped sequence of the final alignment, in % of the alignment length', '{:,.1f}', "        suffix: '%'\n        max: 100" ],
+        tcs:                [ 'TCS', 'Transitive Consistency Score of the protein alignment (T-Coffee), from 0 (unreliable) to 100', '{:,.1f}', "        max: 100" ],
+        tcs_min:            [ 'Min TCS', 'Lowest Transitive Consistency Score of a sequence of the protein alignment', '{:,.0f}', "        max: 100" ],
+        composition_failed: [ 'Composition failed', 'Sequences failing the composition chi2 test of IQ-TREE (p < 5%)', '{:,.0f}' ]
+    ]
+    return ([
+        "id: 'gene_alignment'",
+        "plot_type: 'generalstats'"
+    ] + geneMultiqcData(columns, values)).join('\n') + '\n'
+}
+
+// headers and data of a MultiQC custom content table: one row for each gene (by name), and the columns in the given
+// order; a gene with no value for a column leaves it empty
+def geneMultiqcData(columns, items) {
+    def headers = columns.collect { column, header ->
+        def lines = [ "    ${column}:", "        title: '${header[0]}'", "        description: \"${header[1]}\"", "        format: '${header[2]}'", "        scale: false" ]
+        (header.size() > 3 ? lines + [ header[3] ] : lines).join('\n')
+    }
+    def data = items
+        .groupBy { gene, _column, _value -> gene }
+        .sort()
+        .collect { gene, gene_items ->
+            def values = gene_items.collectEntries { _gene, column, value -> [ column, value ] }
+            def lines = columns.keySet().findAll { column -> values[column] != null }.collect { column -> "        ${column}: ${values[column]}" }
+            "    ${gene}:\n" + lines.join('\n')
+        }
+    return [ "headers:" ] + headers + [ "data:" ] + data
+}
+
+//
+// Final alignment: number of sequences, length and highest gap percentage of a sequence; empty (stub) gives 0 sequences
+//
+def alignmentStats(alignment) {
+    def sequences = alignment.text.split(/(?m)^>/).findAll { record -> record.trim() }
+        .collect { record -> record.readLines().drop(1).join('').replaceAll(/\s/, '') }
+    if (!sequences) {
+        return [ final_seqs: 0 ]
+    }
+    def sites = sequences*.length().max()
+    def max_gaps = sequences.collect { sequence -> sequence.replaceAll(/[^-]/, '').length() * 100.0 / sites }.max()
+    return [ final_seqs: sequences.size(), sites: sites, max_gaps: max_gaps.round(1) ]
+}
+
+// TCS of the alignment and lowest TCS of a sequence, from the score_ascii output of T-Coffee; empty (stub) gives none
+def tcsScores(tcs) {
+    def lines = tcs.readLines()
+    // the alignment score is out of 1000, the sequence scores out of 100
+    def score = lines.findResult { line -> (line =~ /^SCORE=(\d+)/).with { m -> m.find() ? (m.group(1) as Integer) / 10 : null } }
+    def sequence_scores = lines.findResults { line -> (line =~ /^(\S+)\s+:\s+(\d+)\s*$/).with { m -> m.find() && m.group(1) != 'cons' ? m.group(2) as Integer : null } }
+    return [ tcs: score, tcs_min: sequence_scores ? sequence_scores.min() : null ]
+}
+
+// number of sequences failing IQ-TREE's composition chi2 test, from its log; empty (stub) gives none
+def compositionFailed(log) {
+    def m = log.text =~ /(\d+) sequences? failed composition chi2 test/
+    return [ composition_failed: m.find() ? m.group(1) as Integer : null ]
+}
+
+//
 // Check and validate pipeline parameters
 //
 def validateInputParameters() {
@@ -312,6 +399,7 @@ def toolCitationText() {
             "python-newick (Forkel et al.),",
             params.skip_isoform_selection ? "" : "IsoSel (Philippon et al. 2017),",
             "MACSE (Ranwez et al. 2011; Ranwez et al. 2018),",
+            "T-Coffee TCS (Notredame et al. 2000; Chang et al. 2014),",
             iqtree_methods ? "IQ-TREE (Wong et al. 2026) with ${iqtree_methods.join(', ')}" : "IQ-TREE (Wong et al. 2026)",
             "and MultiQC (Ewels et al. 2016)."
         ].findAll { text -> text }.join(' ').trim()
@@ -333,6 +421,8 @@ def toolBibliographyText() {
             params.skip_isoform_selection ? "" : "<li>Philippon, H., Souvane, A., Brochier-Armanet, C., & Perrière, G. (2017). IsoSel: Protein Isoform Selector for phylogenetic reconstructions. PLoS One, 12(3), e0174250. doi: 10.1371/journal.pone.0174250</li>",
             "<li>Ranwez, V., Harispe, S., Delsuc, F., & Douzery, E. J. P. (2011). MACSE: Multiple Alignment of Coding SEquences accounting for frameshifts and stop codons. PLoS One, 6(9), e22594. doi: 10.1371/journal.pone.0022594</li>",
             "<li>Ranwez, V., Douzery, E. J. P., Cambon, C., Chantret, N., & Delsuc, F. (2018). MACSE v2: Toolkit for the Alignment of Coding Sequences Accounting for Frameshifts and Stop Codons. Molecular Biology and Evolution, 35(10), 2582–2584. doi: 10.1093/molbev/msy159</li>",
+            "<li>Notredame, C., Higgins, D. G., & Heringa, J. (2000). T-Coffee: A novel method for fast and accurate multiple sequence alignment. Journal of Molecular Biology, 302(1), 205–217. doi: 10.1006/jmbi.2000.4042</li>",
+            "<li>Chang, J.-M., Di Tommaso, P., & Notredame, C. (2014). TCS: a new multiple sequence alignment reliability measure to estimate alignment accuracy and improve phylogenetic tree reconstruction. Molecular Biology and Evolution, 31(6), 1625–1637. doi: 10.1093/molbev/msu117</li>",
             "<li>Wong, T. K. F., Ly-Trong, N., Ren, H., Demotte, P., Banos, H., Roger, A. J., Susko, E., Bielow, C., De Maio, N., Goldman, N., Hahn, M. W., dos Reis, M., Vinh, L. S., Huttley, G., Lanfear, R., & Minh, B. Q. (2026). IQ-TREE 3: Phylogenomic Inference Software using Complex Evolutionary Models. Molecular Biology and Evolution, msag117. doi: 10.1093/molbev/msag117</li>",
             params.iqtree_model ? "" : "<li>Kalyaanamoorthy, S., Minh, B. Q., Wong, T. K. F., von Haeseler, A., & Jermiin, L. S. (2017). ModelFinder: fast model selection for accurate phylogenetic estimates. Nature Methods, 14(6), 587–589. doi: 10.1038/nmeth.4285</li>",
             params.iqtree_alrt ? "<li>Guindon, S., Dufayard, J.-F., Lefort, V., Anisimova, M., Hordijk, W., & Gascuel, O. (2010). New algorithms and methods to estimate maximum-likelihood phylogenies: assessing the performance of PhyML 3.0. Systematic Biology, 59(3), 307–321. doi: 10.1093/sysbio/syq010</li>" : "",
